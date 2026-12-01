@@ -47,7 +47,7 @@ those actions stay within the user's task and the host's tool permissions.
    the ownership rules for requests two skills both claim. §3.
 4. **Check for official vendor tools** — if the session already has the engine vendor's skills
    or editor connection, split the work with them. §4.
-5. **Read (disclosure)** — open only the chosen `SPECIALTY.md` bodies under `catalog/`; `references/`, `scripts/`, and `assets/` only on demand. §5.
+5. **Read (batch disclosure)** — select all needed specialties in one planning step, resolve their exact `catalog/<category>/<name>/SPECIALTY.md` paths (§2, §3, §5), and read them **in parallel in a single turn** (no directory listings, no re-reading this file); open `references/`, `scripts/`, and `assets/` only on demand. §5.
 6. **Compose** — order: engine fundamentals → discipline concept → genre glue → workflow. §6.
 7. **Fallback** — preserve existing engines, including custom/proprietary ones; bind missing APIs
    from project evidence and state any gap. For a new project with no engine preference, see §7.
@@ -95,15 +95,15 @@ is only for new projects. Each engine skill states its baseline; the catalog-wid
 
 After the engine, read the request for task signals (three **additive** categories):
 
-- **disciplines** (cross-engine concepts): `create-game-assets`, `game-ai`, `ai-behavior-trees-utility-ai`, `procedural-gen`, `dialogue-systems`,
+- **disciplines** (`catalog/disciplines/<name>/SPECIALTY.md`): `create-game-assets`, `game-ai`, `ai-behavior-trees-utility-ai`, `procedural-gen`, `dialogue-systems`,
   `save-systems`, `audio-design`, `shader-programming`, `physics-tuning`, `level-design`,
   `input-systems`, `game-feel`, `camera-systems`, `game-ui-ux`, `performance-optimization`.
   Triggered by concept words ("sprite sheet", "pathfinding", "behavior tree", "save slots",
   "dissolve shader", "screen shake", "camera follow", "HUD/menu", "low FPS", "stutter").
-- **genres** (whole-game templates): `platformer`, `roguelike`, `rpg`, `fps-shooter`,
+- **genres** (`catalog/genres/<name>/SPECIALTY.md`): `platformer`, `roguelike`, `rpg`, `fps-shooter`,
   `tower-defense`, `card-game`, `visual-novel`, `survival-crafting`, `puzzle`. Triggered by genre
   words or a reference game ("make a roguelike", "Celeste-like", "deckbuilder").
-- **workflows** (process/shipping): `game-jam`, `prototype-fast`, `steam-publish`,
+- **workflows** (`catalog/workflows/<name>/SPECIALTY.md`): `game-jam`, `prototype-fast`, `steam-publish`,
   `itch-publish`, `game-docs`. Triggered by process words ("publish on Steam", "is this fun",
   "48-hour jam", "draft a GDD"). Add `game-docs` only when the user asks for docs or the project
   already has a GDD; a plain "make a game" or "add a feature" does not pull it in.
@@ -258,21 +258,23 @@ Some engine vendors ship their own agent skills or editor connections. When the 
 
 1. **Level 1 (Preloaded metadata):** only `using-gamedev`'s `name` + `description` are in
    context. Do **not** bulk-load the catalog.
-2. **Level 2 (Router instructions):** this `SKILL.md` routes by project fingerprint, task
-   phrasing, and ownership rules (§1–§4).
+2. **Level 2 (Router instructions):** read this `SKILL.md` **once** — do not re-read it.
+   Resolve paths directly without directory listings (`ls`, `Get-ChildItem`, `find`):
+   `catalog/{godot,unity,unreal,ebitengine,web-engines,other-engines,disciplines,genres,workflows}/<name>/SPECIALTY.md`.
 3. **Level 3 (Compact indexes):** read `references/catalog-index.md` (79-specialty summary
    and resource map), `references/routing-table.md`, `references/engine-detection.md`,
-   `references/custom-engines.md`, or `references/version-support.md` only as needed to
-   confirm engine/version or resolve triggers.
-4. **Level 4 (Selected specialty):** read the full `catalog/<category>/<name>/SPECIALTY.md`
-   of **each chosen** specialty — and only those. Never bulk-load a whole category.
+   `references/custom-engines.md`, or `references/version-support.md` only if a trigger or
+   engine version is ambiguous.
+4. **Level 4 (Batch disclosure of selected specialties):** select **all** needed
+   specialties in one planning step and read their `catalog/<category>/<name>/SPECIALTY.md`
+   files **in parallel in a single turn** — never bulk-load a whole category.
 5. **Level 5 (Bundled resources):** read `catalog/<category>/<name>/references/*`, run
    `catalog/<category>/<name>/scripts/*` against the target project, or copy
    `catalog/<category>/<name>/assets/*` / `templates/SKILL.template.md` only when the
    subtask needs that depth. Cross-specialty relative paths such as
    `../godot-nodes-scenes/scripts/check_godot_project.py` resolve inside `catalog/<category>/`.
-6. **Re-route on pivot:** if the task changes (movement → saving), select and read the newly
-   relevant specialty instead of keeping everything loaded.
+6. **Re-route on pivot:** only when a genuinely new requirement or pivot emerges, read the
+   newly relevant specialty instead of keeping everything loaded.
 
 Announce what you load and why, e.g.: *"Detected Godot 4.7 (`project.godot`). Loading
 `godot-2d-movement` for the controller and `platformer` for coyote time and jump buffering;

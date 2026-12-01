@@ -1,5 +1,12 @@
 # Changelog
 
+## `0.2.0-alpha` — Batch Routing & Deterministic Disclosure (2026-12-01)
+
+- **Batch Routing in `scripts/build.py` (`transform_router_skill_md`):**
+  - Updated `using-gamedev/SKILL.md` (`373` lines, `27,886` bytes) to enforce single-read router usage, deterministic `catalog/<category>/<name>/SPECIALTY.md` path resolution across all 9 categories (`disciplines`, `genres`, `workflows`, and engines), and parallel single-turn reading of selected specialties without directory listings (`ls`, `Get-ChildItem`, `find`).
+  - Preserved all 79 upstream specialties verbatim and kept `name` + `description` discovery metadata at `492` bytes (`-98.42%` vs Full).
+  - Verified with `python -B scripts/build.py` and `python -B scripts/validate.py --metrics-json`.
+
 ## `0.1.0-alpha` — Initial Progressive Disclosure Distribution (2026-12-01)
 
 ### English

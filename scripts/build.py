@@ -133,12 +133,32 @@ def transform_router_skill_md(raw_text: str, config: dict) -> str:
         "router heading",
     )
 
-    # 3. Update step 5 summary in Routing algorithm
+    # 3. Update step 5 summary in Routing algorithm + add Batch Routing path rule
     body = replace_exact(
         body,
         "5. **Read (disclosure)** — open only the chosen `SKILL.md` bodies; `references/` only on demand. §5.",
-        "5. **Read (disclosure)** — open only the chosen `SPECIALTY.md` bodies under `catalog/`; `references/`, `scripts/`, and `assets/` only on demand. §5.",
+        "5. **Read (batch disclosure)** — select all needed specialties in one planning step, resolve their exact `catalog/<category>/<name>/SPECIALTY.md` paths (§2, §3, §5), and read them **in parallel in a single turn** (no directory listings, no re-reading this file); open `references/`, `scripts/`, and `assets/` only on demand. §5.",
         "routing algorithm step 5",
+    )
+
+    # 3b. Add deterministic path patterns in §2 Task classification
+    body = replace_exact(
+        body,
+        "- **disciplines** (cross-engine concepts):",
+        "- **disciplines** (`catalog/disciplines/<name>/SPECIALTY.md`):",
+        "task classification disciplines path",
+    )
+    body = replace_exact(
+        body,
+        "- **genres** (whole-game templates):",
+        "- **genres** (`catalog/genres/<name>/SPECIALTY.md`):",
+        "task classification genres path",
+    )
+    body = replace_exact(
+        body,
+        "- **workflows** (process/shipping):",
+        "- **workflows** (`catalog/workflows/<name>/SPECIALTY.md`):",
+        "task classification workflows path",
     )
 
     # 4. Update version-support path note
@@ -165,21 +185,23 @@ def transform_router_skill_md(raw_text: str, config: dict) -> str:
         "## 5. Read protocol (progressive disclosure)\n\n"
         "1. **Level 1 (Preloaded metadata):** only `using-gamedev`'s `name` + `description` are in\n"
         "   context. Do **not** bulk-load the catalog.\n"
-        "2. **Level 2 (Router instructions):** this `SKILL.md` routes by project fingerprint, task\n"
-        "   phrasing, and ownership rules (§1–§4).\n"
+        "2. **Level 2 (Router instructions):** read this `SKILL.md` **once** — do not re-read it.\n"
+        "   Resolve paths directly without directory listings (`ls`, `Get-ChildItem`, `find`):\n"
+        "   `catalog/{godot,unity,unreal,ebitengine,web-engines,other-engines,disciplines,genres,workflows}/<name>/SPECIALTY.md`.\n"
         "3. **Level 3 (Compact indexes):** read `references/catalog-index.md` (79-specialty summary\n"
         "   and resource map), `references/routing-table.md`, `references/engine-detection.md`,\n"
-        "   `references/custom-engines.md`, or `references/version-support.md` only as needed to\n"
-        "   confirm engine/version or resolve triggers.\n"
-        "4. **Level 4 (Selected specialty):** read the full `catalog/<category>/<name>/SPECIALTY.md`\n"
-        "   of **each chosen** specialty — and only those. Never bulk-load a whole category.\n"
+        "   `references/custom-engines.md`, or `references/version-support.md` only if a trigger or\n"
+        "   engine version is ambiguous.\n"
+        "4. **Level 4 (Batch disclosure of selected specialties):** select **all** needed\n"
+        "   specialties in one planning step and read their `catalog/<category>/<name>/SPECIALTY.md`\n"
+        "   files **in parallel in a single turn** — never bulk-load a whole category.\n"
         "5. **Level 5 (Bundled resources):** read `catalog/<category>/<name>/references/*`, run\n"
         "   `catalog/<category>/<name>/scripts/*` against the target project, or copy\n"
         "   `catalog/<category>/<name>/assets/*` / `templates/SKILL.template.md` only when the\n"
         "   subtask needs that depth. Cross-specialty relative paths such as\n"
         "   `../godot-nodes-scenes/scripts/check_godot_project.py` resolve inside `catalog/<category>/`.\n"
-        "6. **Re-route on pivot:** if the task changes (movement → saving), select and read the newly\n"
-        "   relevant specialty instead of keeping everything loaded."
+        "6. **Re-route on pivot:** only when a genuinely new requirement or pivot emerges, read the\n"
+        "   newly relevant specialty instead of keeping everything loaded."
     )
     body = replace_exact(body, old_s5, new_s5, "read protocol §5")
 
