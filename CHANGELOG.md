@@ -13,7 +13,7 @@
   - Reproducible build mirroring upstream's 80-skill layout (`router` + 79 individual `SKILL.md` specialties) and `.claude-plugin/marketplace.json`.
 - **Added universal tooling:**
   - `scripts/build.py`: deterministic, reproducible generator from canonical `upstream/` + `adapter/`.
-  - `scripts/install.py`: stdlib-only cross-platform installer supporting project/global scopes, Router/Full modes, multi-agent paths, conflict detection, third-party preservation, selective uninstall, integrity verification, and backup/restore.
+  - `scripts/install.py`: stdlib-only cross-platform installer defaulting to single-command non-interactive global Router install (`python scripts/install.py install`), auto-detecting installed agents and official discovery paths, sharing canonical `~/.agents/skills/using-gamedev` via symlink/junction without duplicate registrations, preserving third-party skills, reporting detected/served/incompatible environments, and managing automatic updates/uninstalls across all destinations.
   - `scripts/sync_upstream.py`: controlled upstream check/review/apply workflow with anchor conflict detection.
   - `scripts/validate.py` and `tests/test_distribution.py`: consolidated validation and essential test suite.
 - **Behavioral validation (`using-gamedev` Router mode, 3/3 synthetic scenarios passed in an isolated workspace):**
@@ -37,7 +37,7 @@
   - Pacote reproduzível espelhando a estrutura de 80 skills do upstream (`router` + 79 `SKILL.md` individuais) e `.claude-plugin/marketplace.json`.
 - **Adicionado ferramental universal:**
   - `scripts/build.py`: gerador determinístico e reproduzível a partir de `upstream/` + `adapter/`.
-  - `scripts/install.py`: instalador multiplataforma em Python stdlib com suporte a escopo por projeto/global, modos Router/Full, múltiplos agentes, detecção de conflitos, preservação de terceiros, desinstalação seletiva, verificação de integridade e backup/restauração.
+  - `scripts/install.py`: instalador multiplataforma em Python stdlib com comando único global e não interativo por padrão (`python scripts/install.py install`), detecção automática de agentes instalados e diretórios oficiais de descoberta, compartilhamento canônico em `~/.agents/skills/using-gamedev` via symlink/junction sem registros duplicados, preservação de terceiros, relatório de ambientes detectados/atendidos/incompatíveis e atualização/remoção automáticas em todos os destinos gerenciados.
   - `scripts/sync_upstream.py`: fluxo controlado de verificação, revisão e aplicação de atualizações upstream com detecção de conflitos de âncoras.
   - `scripts/validate.py` e `tests/test_distribution.py`: validador consolidado e suíte essencial de testes.
 - **Validação comportamental (modo Router `using-gamedev`, 3/3 cenários sintéticos aprovados em workspace isolado):**

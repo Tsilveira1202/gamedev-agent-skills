@@ -2,91 +2,73 @@
 
 [Versão em Português](QUICKSTART.pt-BR.md)
 
-## 1. Install with `skills` CLI (universal)
+## 1. Universal, non-interactive global install (recommended)
 
-Requires Node.js 22.20+.
-
-### Router mode (recommended — installs only `using-gamedev`)
+Requires Python 3.10+ (standard library only; no external dependencies).
 
 ```bash
-# Project-local install (auto-detects agents)
-npx skills add Tsilveira1202/gamedev-agent-skills
+# From a fresh machine (one-line non-interactive Router install across all detected agents)
+git clone --depth 1 https://github.com/Tsilveira1202/gamedev-agent-skills.git && python gamedev-agent-skills/scripts/install.py install
 
-# Global install for all projects
-npx skills add Tsilveira1202/gamedev-agent-skills -g
-
-# Target specific agent(s) without prompts
-npx skills add Tsilveira1202/gamedev-agent-skills -a claude-code -a cursor -y
-
-# Preview discovered skills without modifying anything
-npx skills add Tsilveira1202/gamedev-agent-skills --list
-
-# Update or remove via skills CLI
-npx skills update
-npx skills remove using-gamedev
+# Inside an existing clone
+python scripts/install.py install
 ```
 
-### Full mode (alternative — installs `router` + 79 individual skills)
+What `python scripts/install.py install` does by default:
+
+1. Uses **Router mode** (`using-gamedev` with all 79 specialties bundled) and **global scope**.
+2. Automatically detects installed agents and their official global discovery directories (e.g. `~/.agents/skills`, `~/.gemini/config/skills`, `~/.claude/skills`, `~/.cursor/skills`, `~/.gemini/skills`, `~/.copilot/skills`, `~/.cline/skills`, `~/.kiro/skills`, `~/.codeium/windsurf/skills`, `~/.config/opencode/skills`, `~/.omp/agent/skills`, `~/.roo/skills`, etc.).
+3. Stores **one** shared canonical copy in `~/.agents/skills/using-gamedev` (serving Codex, Warp, Zed, Pi, Kimi natively without extra files).
+4. Links (POSIX relative symlink or Windows directory junction; verified copy only with `--copy` or if linking fails) into each distinct detected agent directory, preventing duplicate registrations and preserving all third-party skills.
+5. Prints a per-environment report of detected, served, and incompatible environments (e.g. project-only tools).
+
+## 2. Project-local & Full mode options
 
 ```bash
-npx skills add https://github.com/Tsilveira1202/gamedev-agent-skills/tree/main/dist/full
+# Project-local Router install (writes .agents/skills/using-gamedev and links any existing project-specific agent dirs)
+python scripts/install.py install --scope project
+
+# Full mode globally across all detected agents (router + 79 individual skills)
+python scripts/install.py install --mode full
+
+# Copy instead of symlink/junction
+python scripts/install.py install --copy
+
+# Custom target directory
+python scripts/install.py install --target-dir /path/to/custom/skills
 ```
 
-## 2. Install with the bundled Python installer
+## 3. Automatic status, verify, update, uninstall, and backup
 
-Requires Python 3.10+ (no external packages).
-
-### Project-local installation
+All management commands default to `--scope global` and operate automatically across every managed destination:
 
 ```bash
-# Router mode into .agents/skills/using-gamedev (default)
-python scripts/install.py install --mode router --scope project
+# Report detected, served, and incompatible environments + third-party counts
+python scripts/install.py status
 
-# Specific agent (agents, codex, antigravity, claude, cursor, gemini, copilot, kiro, windsurf, cline, opencode, omp)
-python scripts/install.py install --mode router --scope project -a claude
+# Verify checksums, links/junctions, and single-SKILL.md Router invariant across all destinations
+python scripts/install.py verify
 
-# Full mode into .agents/skills/
-python scripts/install.py install --mode full --scope project
-```
+# Update all managed destinations and automatically link any newly installed agents
+python scripts/install.py update
 
-### Global installation
-
-```bash
-# Router mode into ~/.agents/skills/using-gamedev
-python scripts/install.py install --mode router --scope global -a agents
-
-# Antigravity global (~/.gemini/config/skills/using-gamedev)
-python scripts/install.py install --mode router --scope global -a antigravity
-
-# Claude Code global (~/.claude/skills/using-gamedev)
-python scripts/install.py install --mode router --scope global -a claude
-```
-
-### Custom target directory
-
-```bash
-python scripts/install.py install --mode router --target-dir /path/to/custom/skills
-```
-
-## 3. Update, verify, switch mode, and uninstall
-
-```bash
-# Check installation status and third-party isolation
-python scripts/install.py status --scope project
-
-# Verify SHA-256 checksums and Router single-SKILL.md invariant
-python scripts/install.py verify --scope project
-
-# Update an existing managed installation
-python scripts/install.py update --scope project
+# Selectively remove managed files/links from all destinations (third-party skills untouched)
+python scripts/install.py uninstall
 
 # Switch safely between Router and Full with automatic backup
-python scripts/install.py install --mode full --replace-mode --backup --scope project
-
-# Selective uninstall (removes only managed files; third-party skills are untouched)
-python scripts/install.py uninstall --scope project
+python scripts/install.py install --mode full --replace-mode --backup
 
 # Manual backup and restore
-python scripts/install.py backup --scope project
+python scripts/install.py backup
 python scripts/install.py restore --from-backup /path/to/.gamedev-skills-backups/<timestamp>
+```
+
+## 4. Alternative: external `skills` CLI
+
+Requires Node.js 22.20+. Pass `-a '*' -y` for non-interactive multi-agent install:
+
+```bash
+npx skills add Tsilveira1202/gamedev-agent-skills -g -a '*' -y
+npx skills add Tsilveira1202/gamedev-agent-skills --list
+npx skills add https://github.com/Tsilveira1202/gamedev-agent-skills/tree/main/dist/full
 ```

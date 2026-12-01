@@ -10,16 +10,38 @@ In the standard layout, all 79 specialties and the master router (`80` total `SK
 
 ## Quick start
 
-### Option A — Universal `skills` CLI (recommended)
+### Option A — Universal Python installer (recommended, non-interactive, zero external dependencies)
 
-Requires Node.js 22.20+.
+Requires Python 3.10+ (standard library only). Automatically detects installed agents and their official global discovery paths, stores one shared canonical copy in `~/.agents/skills/using-gamedev`, links (symlink or Windows directory junction) into every distinct compatible agent directory without duplicate registrations, and preserves third-party skills:
 
 ```bash
-# Install Router mode (only using-gamedev is discovered) into detected agents (project scope)
-npx skills add Tsilveira1202/gamedev-agent-skills
+# Single non-interactive global Router install (auto-detects all compatible agents; no agent selection needed)
+git clone --depth 1 https://github.com/Tsilveira1202/gamedev-agent-skills.git && python gamedev-agent-skills/scripts/install.py install
 
-# Install globally across all projects
-npx skills add Tsilveira1202/gamedev-agent-skills -g
+# Inside an already-cloned repository:
+python scripts/install.py install
+
+# Status (detected, served, incompatible), verify, automatic update, selective uninstall across all managed destinations
+python scripts/install.py status
+python scripts/install.py verify
+python scripts/install.py update
+python scripts/install.py uninstall
+
+# Optional: project scope or Full mode
+python scripts/install.py install --scope project
+python scripts/install.py install --mode full
+```
+
+### Option B — External `skills` CLI (alternative)
+
+Requires Node.js 22.20+. Note that `npx skills add -g` prompts for agent selection unless `-a '*' -y` is supplied:
+
+```bash
+# Non-interactive global Router install via external skills CLI
+npx skills add Tsilveira1202/gamedev-agent-skills -g -a '*' -y
+
+# Project-local install
+npx skills add Tsilveira1202/gamedev-agent-skills -y
 
 # Preview discovered skill(s) without installing
 npx skills add Tsilveira1202/gamedev-agent-skills --list
@@ -28,28 +50,7 @@ npx skills add Tsilveira1202/gamedev-agent-skills --list
 npx skills add https://github.com/Tsilveira1202/gamedev-agent-skills/tree/main/dist/full
 ```
 
-### Option B — Included Python universal installer (zero dependencies)
-
-Requires Python 3.10+ (standard library only; works offline after cloning).
-
-```bash
-# Project install (Router mode -> .agents/skills/using-gamedev)
-python scripts/install.py install --mode router --scope project
-
-# Global install (Router mode -> ~/.agents/skills/using-gamedev, or -a claude / cursor / antigravity ...)
-python scripts/install.py install --mode router --scope global -a agents
-
-# Full mode (router + 79 skills)
-python scripts/install.py install --mode full --scope project
-
-# Status, integrity verify, update, selective uninstall
-python scripts/install.py status
-python scripts/install.py verify
-python scripts/install.py update
-python scripts/install.py uninstall
-```
-
-See [Quick Start](docs/QUICKSTART.md) for backup, restore, conflict handling, and per-agent flags.
+See [Quick Start](docs/QUICKSTART.md) for backup, restore, conflict handling, and `--copy` options.
 
 ## Distribution modes
 

@@ -33,6 +33,7 @@ The following commands were executed and observed to pass on Windows 11 (Python 
 | `python scripts/build.py` | Local repo | Built `dist/router/using-gamedev` and `dist/full` cleanly |
 | `python scripts/validate.py` | Local repo | Verified 79 specialties preserved (SHA-256), 1 `SKILL.md` in Router, 80 in Full, spec compliance, link resolution, and reproducible rebuild |
 | `python -m unittest tests/test_distribution.py -v` | Local repo + isolated temp dirs | Passed all 10 essential tests (preservation, spec, single-skill Router, manifests, refs, reproducibility, isolated project/global install & uninstall, third-party preservation, path traversal protection, controlled sync) |
+| `python -m unittest tests.test_auto_global_install ... -v` | Isolated fake home + project temp dirs | Passed `AutoGlobalInstallTests` (single-command global auto-detection across canonical + distinct agents, junction/symlink deduplication, incompatible project-only reporting, third-party preservation, auto `update` & `uninstall`) and isolated installer regression tests (`4/4` tests) |
 | `npx --yes skills add . --list` | Local repo | Discovered **1** skill (`using-gamedev`) |
 | `npx --yes skills add ./dist/full --list` | Local repo | Discovered **80** skills (`router` + 79 specialties) |
 | `npx --yes skills add <repo> -a claude-code --copy -y` | Isolated temp project dir | Installed `using-gamedev` with `79` `SPECIALTY.md` files, `1` `SKILL.md`, `LICENSE`, `NOTICE`, `references/catalog-index.md`, `templates/SKILL.template.md` |

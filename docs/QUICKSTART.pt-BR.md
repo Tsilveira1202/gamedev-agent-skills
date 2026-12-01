@@ -2,91 +2,73 @@
 
 [English Version](QUICKSTART.md)
 
-## 1. Instalação via `skills` CLI (universal)
-
-Requer Node.js 22.20+.
-
-### Modo Router (recomendado — instala apenas `using-gamedev`)
-
-```bash
-# Instalação por projeto (detecta agentes automaticamente)
-npx skills add Tsilveira1202/gamedev-agent-skills
-
-# Instalação global para todos os projetos
-npx skills add Tsilveira1202/gamedev-agent-skills -g
-
-# Direcionar agente(s) específico(s) sem prompts
-npx skills add Tsilveira1202/gamedev-agent-skills -a claude-code -a cursor -y
-
-# Pré-visualizar skill(s) descoberta(s) sem instalar
-npx skills add Tsilveira1202/gamedev-agent-skills --list
-
-# Atualizar ou remover pela skills CLI
-npx skills update
-npx skills remove using-gamedev
-```
-
-### Modo Full (alternativo — instala `router` + 79 skills individuais)
-
-```bash
-npx skills add https://github.com/Tsilveira1202/gamedev-agent-skills/tree/main/dist/full
-```
-
-## 2. Instalação com o instalador Python incluído
+## 1. Instalação global universal e não interativa (recomendado)
 
 Requer Python 3.10+ (apenas biblioteca padrão, sem dependências externas).
 
-### Instalação por projeto
-
 ```bash
-# Modo Router em .agents/skills/using-gamedev (padrão)
-python scripts/install.py install --mode router --scope project
+# Em outro computador sem clone prévio (comando único e não interativo para todos os agentes detectados)
+git clone --depth 1 https://github.com/Tsilveira1202/gamedev-agent-skills.git && python gamedev-agent-skills/scripts/install.py install
 
-# Agente específico (agents, codex, antigravity, claude, cursor, gemini, copilot, kiro, windsurf, cline, opencode, omp)
-python scripts/install.py install --mode router --scope project -a claude
-
-# Modo Full em .agents/skills/
-python scripts/install.py install --mode full --scope project
+# Dentro do repositório já clonado
+python scripts/install.py install
 ```
 
-### Instalação global
+O que `python scripts/install.py install` faz por padrão:
+
+1. Usa **modo Router** (`using-gamedev` com todas as 79 especialidades internas) e **escopo global**.
+2. Detecta automaticamente os agentes instalados e seus diretórios oficiais de descoberta global (ex.: `~/.agents/skills`, `~/.gemini/config/skills`, `~/.claude/skills`, `~/.cursor/skills`, `~/.gemini/skills`, `~/.copilot/skills`, `~/.cline/skills`, `~/.kiro/skills`, `~/.codeium/windsurf/skills`, `~/.config/opencode/skills`, `~/.omp/agent/skills`, `~/.roo/skills`, etc.).
+3. Grava **uma única** cópia canônica compartilhada em `~/.agents/skills/using-gamedev` (atendendo Codex, Warp, Zed, Pi e Kimi nativamente sem arquivos extras).
+4. Cria links (symlink relativo em POSIX ou directory junction no Windows; cópia verificada apenas com `--copy` ou fallback) para cada diretório distinto de agente compatível, evitando registros duplicados e preservando todas as skills de terceiros.
+5. Imprime relatório com ambientes detectados, atendidos e eventualmente incompatíveis (ex.: ferramentas exclusivamente por projeto).
+
+## 2. Opções de escopo por projeto e modo Full
 
 ```bash
-# Modo Router em ~/.agents/skills/using-gamedev
-python scripts/install.py install --mode router --scope global -a agents
+# Instalação por projeto (grava .agents/skills/using-gamedev e vincula diretórios de agentes existentes no projeto)
+python scripts/install.py install --scope project
 
-# Antigravity global (~/.gemini/config/skills/using-gamedev)
-python scripts/install.py install --mode router --scope global -a antigravity
+# Modo Full global em todos os agentes detectados (router + 79 skills individuais)
+python scripts/install.py install --mode full
 
-# Claude Code global (~/.claude/skills/using-gamedev)
-python scripts/install.py install --mode router --scope global -a claude
+# Copiar arquivos em vez de usar symlink/junction
+python scripts/install.py install --copy
+
+# Diretório personalizado
+python scripts/install.py install --target-dir /caminho/para/skills
 ```
 
-### Diretório personalizado
+## 3. Status, verificação, atualização, desinstalação e backup automáticos
+
+Todos os comandos de gerenciamento usam `--scope global` por padrão e operam automaticamente sobre todos os destinos gerenciados:
 
 ```bash
-python scripts/install.py install --mode router --target-dir /caminho/para/skills
-```
+# Relatório de ambientes detectados, atendidos, incompatíveis e skills de terceiros
+python scripts/install.py status
 
-## 3. Atualização, verificação, troca de modo e desinstalação
+# Verificar checksums, links/junctions e invariante de SKILL.md único em todos os destinos
+python scripts/install.py verify
 
-```bash
-# Consultar status da instalação e isolamento de terceiros
-python scripts/install.py status --scope project
+# Atualizar todos os destinos gerenciados e incorporar novos agentes detectados
+python scripts/install.py update
 
-# Verificar checksums SHA-256 e invariante de SKILL.md único no modo Router
-python scripts/install.py verify --scope project
-
-# Atualizar instalação gerenciada existente
-python scripts/install.py update --scope project
+# Desinstalação seletiva em todos os destinos (skills de terceiros permanecem intactas)
+python scripts/install.py uninstall
 
 # Trocar entre Router e Full com backup automático
-python scripts/install.py install --mode full --replace-mode --backup --scope project
-
-# Desinstalação seletiva (remove apenas arquivos gerenciados; skills de terceiros permanecem intactas)
-python scripts/install.py uninstall --scope project
+python scripts/install.py install --mode full --replace-mode --backup
 
 # Backup e restauração manuais
-python scripts/install.py backup --scope project
+python scripts/install.py backup
 python scripts/install.py restore --from-backup /caminho/para/.gamedev-skills-backups/<timestamp>
+```
+
+## 4. Alternativa: `skills` CLI externa
+
+Requer Node.js 22.20+. Informe `-a '*' -y` para instalação global não interativa:
+
+```bash
+npx skills add Tsilveira1202/gamedev-agent-skills -g -a '*' -y
+npx skills add Tsilveira1202/gamedev-agent-skills --list
+npx skills add https://github.com/Tsilveira1202/gamedev-agent-skills/tree/main/dist/full
 ```
