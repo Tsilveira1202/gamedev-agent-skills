@@ -1,0 +1,15 @@
+{
+  "skill_name": "using-gamedev",
+  "description": "Universal game-development router for 79 specialties across 12 engines (Godot, Unity, Unreal, Ebitengine, Bevy, Phaser, PixiJS, three.js, Defold, LÖVE, pygame, Roblox) plus cross-engine disciplines, genres, and shipping workflows. Detects the project's engine and pinned version, classifies the task, and loads only the matching specialty and its references on demand. Use for any game-development, gameplay, shader, UI, audio, AI, physics, asset, genre, or publishing request.",
+  "category_order": [
+    "godot",
+    "unity",
+    "unreal",
+    "ebitengine",
+    "web-engines",
+    "other-engines",
+    "disciplines",
+    "genres",
+    "workflows"
+  ]
+}

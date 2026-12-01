@@ -1,0 +1,18 @@
+{
+  "name": "gamedev-agent-skills",
+  "owner": { "name": "Tsilveira1202" },
+  "metadata": {
+    "description": "Universal Progressive Disclosure distribution of Awesome GameDev Agent Skills via the single entry-point router skill using-gamedev."
+  },
+  "plugins": [
+    {
+      "name": "using-gamedev",
+      "source": "./",
+      "description": "Single-entry Progressive Disclosure router covering all 79 Awesome GameDev Agent Skills across 12 engines, disciplines, genres, and workflows.",
+      "strict": false,
+      "skills": [
+        "./dist/router/using-gamedev"
+      ]
+    }
+  ]
+}

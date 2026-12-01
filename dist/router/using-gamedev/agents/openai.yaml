@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameDev Universal Router"
+  short_description: "Route game-dev tasks across 79 bundled specialties"
+  default_prompt: "Use $using-gamedev to detect the engine and load only the matching specialty."

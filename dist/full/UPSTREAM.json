@@ -1,0 +1,16 @@
+{
+  "upstream_repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "upstream_branch": "main",
+  "upstream_commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+  "upstream_commit_date": "2026-11-30 13:52:53 +0545",
+  "upstream_commit_message": "Merge pull request #72 from gamedev-skills/abhishek/refresh-docs-router-versions",
+  "distribution_name": "gamedev-agent-skills",
+  "distribution_version": "0.1.0-alpha",
+  "license": "Apache-2.0",
+  "inventory": {
+    "specialties": 79,
+    "router": 1,
+    "engines": 12,
+    "categories": 9
+  }
+}
