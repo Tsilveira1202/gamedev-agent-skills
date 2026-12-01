@@ -90,6 +90,11 @@ Measurements below were taken directly from the generated packages using `python
 
 See [Catalog](docs/CATALOG.md) for the full list.
 
+## Validation status (`0.1.0-alpha`)
+
+- **Structural & integrity checks:** All 79 specialties and 1 router verified byte-for-byte against upstream (`SHA-256`), single-`SKILL.md` Router discovery verified via `npx skills add`, and reproducible build + isolated install/uninstall tests passed.
+- **Behavioral validation (Antigravity, isolated disposable workspace):** `3/3` synthetic scenarios passed without mentioning `using-gamedev` or specialty names — confirming automatic activation, Progressive Disclosure (`0` bulk/unnecessary loads), paired dependency resolution, §7 fallbacks (unknown engine and proprietary C++20/SDL2 engine), and read-only execution of `check_godot_project.py`. See [Compatibility](docs/COMPATIBILITY.md) for scope and limitations.
+
 ## Licenses and attributions
 
 - Licensed under the **Apache License, Version 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

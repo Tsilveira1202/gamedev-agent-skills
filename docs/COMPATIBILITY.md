@@ -11,7 +11,7 @@ Both distributions conform to the [Agent Skills specification](https://agentskil
 | Target / Tool | Project path | Global path | Support status |
 |---------------|--------------|-------------|----------------|
 | Universal `.agents/skills` (Codex, Gemini CLI, Cursor, Antigravity, Copilot, OpenCode, omp) | `.agents/skills/` | `~/.agents/skills/` | Structurally compatible |
-| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` | Structurally compatible (installer path tested in isolated fake home) |
+| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` | Structurally compatible; project-scope behavioral validation passed (3/3 synthetic scenarios) and installer global path tested in isolated fake home |
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` | Structurally compatible; verified locally via `npx skills add` in isolated project |
 | Cursor | `.cursor/skills/` | `~/.cursor/skills/` | Structurally compatible |
 | Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` | Structurally compatible |
@@ -38,9 +38,19 @@ The following commands were executed and observed to pass on Windows 11 (Python 
 | `npx --yes skills add <repo> -a claude-code --copy -y` | Isolated temp project dir | Installed `using-gamedev` with `79` `SPECIALTY.md` files, `1` `SKILL.md`, `LICENSE`, `NOTICE`, `references/catalog-index.md`, `templates/SKILL.template.md` |
 | `npx --yes skills list` / `remove using-gamedev -a claude-code -y` | Isolated temp project dir | Listed `using-gamedev` only and cleanly removed it |
 
-## 3. Not executed in this session (unverified at runtime)
+## 3. Behavioral validation (Router mode in Antigravity)
 
-- Remote GitHub installs (`npx skills add Tsilveira1202/gamedev-agent-skills`) before pushing to GitHub.
-- Live agent LLM sessions across external clients (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, Kiro, Cline).
+Three independent synthetic scenarios were executed in a disposable workspace with `using-gamedev` installed at `.agents/skills/using-gamedev` via `scripts/install.py` (without naming `using-gamedev` or any specialty in the prompts):
+
+- **Scenario 1 (no engine stated):** Automatic activation of `using-gamedev/SKILL.md` → `save-systems` (`1/1`) → `references/versioning-and-migration.md` (Level 5), applying §7 fallback without guessing an engine.
+- **Scenario 2 (multidisciplinary + read-only tool):** Automatic activation of `using-gamedev/SKILL.md` → detected Godot 4.7 from `project.godot` → loaded all `6/6` required specialties (`godot-nodes-scenes`, `godot-2d-movement`, `platformer`, `ai-behavior-trees-utility-ai`, `godot-ui-control`, `game-ui-ux`) with paired dependencies → ran `check_godot_project.py --json` (`exit 0`, `files_checked: 3`, `error_count: 0`, `warning_count: 0`).
+- **Scenario 3 (custom/proprietary C++20/SDL2 engine fallback):** Automatic activation of `using-gamedev/SKILL.md` → `references/custom-engines.md` + Level 3 `references/catalog-index.md` → `rpg` + `save-systems` (`2/2`), preserving the custom engine without suggesting migration.
+- **Progressive Disclosure check:** Zero bulk category loads or unrelated specialty loads across all three scenarios.
+
+## 4. Not executed (unverified at runtime)
+
+- Remote GitHub installs (`npx skills add Tsilveira1202/gamedev-agent-skills`) prior to publishing on GitHub.
+- Live agent LLM sessions across external clients (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, Kiro, Cline) or additional model families beyond the Antigravity test run.
 - Target game engine builds/tests (Godot, Unity, Unreal, etc.) — upstream technical content was preserved verbatim without re-testing engines.
+- Runtime Full vs. Router token comparison benchmarks.
 - Linux and macOS host executions.

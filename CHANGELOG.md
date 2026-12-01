@@ -16,6 +16,12 @@
   - `scripts/install.py`: stdlib-only cross-platform installer supporting project/global scopes, Router/Full modes, multi-agent paths, conflict detection, third-party preservation, selective uninstall, integrity verification, and backup/restore.
   - `scripts/sync_upstream.py`: controlled upstream check/review/apply workflow with anchor conflict detection.
   - `scripts/validate.py` and `tests/test_distribution.py`: consolidated validation and essential test suite.
+- **Behavioral validation (`using-gamedev` Router mode, 3/3 synthetic scenarios passed in an isolated workspace):**
+  - Automatic discovery and activation of `using-gamedev/SKILL.md` confirmed without mentioning `using-gamedev` or specialty names in prompts.
+  - Scenario 1 (unknown engine): routed to `save-systems` (`1/1`) and Level 5 `versioning-and-migration.md` without guessing an engine.
+  - Scenario 2 (multidisciplinary, Godot 4.7 project fingerprint): detected Godot 4.7, loaded all `6/6` required specialties (`godot-nodes-scenes`, `godot-2d-movement`, `platformer`, `ai-behavior-trees-utility-ai`, `godot-ui-control`, `game-ui-ux`) with paired dependencies, and ran `check_godot_project.py --json` read-only (`exit 0`, `files_checked: 3`, `error_count: 0`).
+  - Scenario 3 (proprietary C++20/SDL2 fallback): applied `references/custom-engines.md`, consulted Level 3 `references/catalog-index.md`, and loaded `rpg` + `save-systems` (`2/2`) while preserving the custom engine.
+  - Progressive Disclosure verified across all 3 scenarios with zero bulk category or unnecessary reference loads.
 - **Status:** `0.1.0-alpha` — ready for controlled field testing.
 
 ---
@@ -34,4 +40,10 @@
   - `scripts/install.py`: instalador multiplataforma em Python stdlib com suporte a escopo por projeto/global, modos Router/Full, múltiplos agentes, detecção de conflitos, preservação de terceiros, desinstalação seletiva, verificação de integridade e backup/restauração.
   - `scripts/sync_upstream.py`: fluxo controlado de verificação, revisão e aplicação de atualizações upstream com detecção de conflitos de âncoras.
   - `scripts/validate.py` e `tests/test_distribution.py`: validador consolidado e suíte essencial de testes.
+- **Validação comportamental (modo Router `using-gamedev`, 3/3 cenários sintéticos aprovados em workspace isolado):**
+  - Descoberta e ativação automática de `using-gamedev/SKILL.md` confirmadas sem citar `using-gamedev` ou nomes de especialidades nos prompts.
+  - Cenário 1 (sem engine informada): roteou para `save-systems` (`1/1`) e referência Nível 5 `versioning-and-migration.md` sem inventar engine.
+  - Cenário 2 (multidisciplinar com fingerprint Godot 4.7): detectou Godot 4.7, carregou todas as `6/6` especialidades obrigatórias (`godot-nodes-scenes`, `godot-2d-movement`, `platformer`, `ai-behavior-trees-utility-ai`, `godot-ui-control`, `game-ui-ux`) com dependências pareadas e executou `check_godot_project.py --json` em modo somente leitura (`exit 0`, `files_checked: 3`, `error_count: 0`).
+  - Cenário 3 (fallback para engine proprietária C++20/SDL2): aplicou `references/custom-engines.md`, consultou o índice Nível 3 `references/catalog-index.md` e carregou `rpg` + `save-systems` (`2/2`) mantendo a engine própria.
+  - Progressive Disclosure verificado nos 3 cenários com zero carregamentos em massa ou referências desnecessárias.
 - **Classificação:** `0.1.0-alpha` — apta para testes em campo controlados.

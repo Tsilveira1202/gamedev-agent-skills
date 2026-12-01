@@ -90,6 +90,11 @@ As medições abaixo foram obtidas diretamente dos pacotes gerados via `python s
 
 Veja a lista completa em [Catálogo](docs/CATALOG.pt-BR.md).
 
+## Status de validação (`0.1.0-alpha`)
+
+- **Verificações estruturais e de integridade:** Todas as 79 especialidades e 1 roteador preservados byte a byte (`SHA-256`), descoberta única no modo Router confirmada via `npx skills add`, e build reproduzível + instalação/remoção isoladas aprovados.
+- **Validação comportamental (Antigravity, workspace descartável isolado):** `3/3` cenários sintéticos aprovados sem citar `using-gamedev` ou nomes de especialidades — comprovando ativação automática, Progressive Disclosure (`0` carregamentos em massa/desnecessários), resolução de dependências pareadas, fallbacks §7 (engine desconhecida e engine proprietária C++20/SDL2) e execução somente leitura de `check_godot_project.py`. Veja escopo e limitações em [Compatibilidade](docs/COMPATIBILITY.pt-BR.md).
+
 ## Licenças e atribuições
 
 - Licenciado sob **Apache License, Version 2.0** — veja [LICENSE](LICENSE) e [NOTICE](NOTICE).
