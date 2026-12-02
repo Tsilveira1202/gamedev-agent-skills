@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mode": "full",
   "distribution_name": "gamedev-agent-skills",
-  "distribution_version": "0.2.0-alpha",
+  "distribution_version": "0.3.0-alpha",
   "upstream_repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
   "upstream_commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
   "file_count": 267,
@@ -59,8 +59,8 @@
     },
     {
       "path": "NOTICE",
-      "bytes": 1352,
-      "sha256": "b7594f2a0e4e756a648f4ef53d3f65bbbed734a67bdcfc2781e61058414bd01d"
+      "bytes": 1359,
+      "sha256": "7afd1670c238469181b1fe75e615ea23a231ec59ceeee7e14de2ad0100164290"
     },
     {
       "path": "README.md",
@@ -1339,8 +1339,8 @@
     },
     {
       "path": "UPSTREAM.json",
-      "bytes": 572,
-      "sha256": "abb3f3d42fb19ed307e045e901cbf89ba5e823cda65daea82539921939d1ed89"
+      "bytes": 588,
+      "sha256": "b3a6f9e900aba11561a9d31c9ebabc2c05f67e246359f3934053db985b90e9d8"
     }
   ]
 }
