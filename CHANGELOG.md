@@ -1,5 +1,18 @@
 # Changelog
 
+## `0.3.0-alpha` — Adaptive Routing, Web/Runtime QA & Compatibility (2026-12-01)
+
+- **Adaptive Routing & Cross-Library Cooperation (`scripts/build.py`):** Added `Direct`, `Lite`, `Standard`, and `Production` tiers to `using-gamedev/SKILL.md`, mandatory Web/Three.js headless QA gate (preventing `node --check` + HTTP `200`-only passes), lighting/action-feedback guidance, retry caps, and explicit cooperation boundaries with `using-blender`.
+- **Batch Routing, Compatibility & Telemetry (`adapter/using-gamedev/scripts/`):**
+  - `batch_route.py`: single-call resolution, deduplication, and bounded excerpts (`--max-chars 18000` default) across all 79 specialties.
+  - `check_compat.py`: project engine fingerprinting and pinned version extraction across Godot, Unity, Unreal, Ebitengine, Bevy, Phaser, PixiJS, three.js, Defold, Roblox, and LÖVE.
+  - `verify_web_game.py`: deterministic HTTP `200` + non-hanging headless Edge/Chrome WebGL screenshot check (`DEVNULL` pipes + `taskkill /F /T` timeout guard).
+  - `telemetry.py`: JSONL execution metrics (`record` / `summary`).
+- **Windows / Preservation Hygiene:** Added `.gitattributes` (`eol=lf`) and `__pycache__`/`*.pyc` filtering in `build.py` and `validate.py`. Preserved all 79 upstream specialties verbatim in both Router (`using-gamedev`) and Full (`dist/full`) distributions; kept Router as default global install with conflict protection against simultaneous Full coexistence.
+- **Known Windows Nested-CLI Limitation:**
+  - *Proven facts:* Spawning `agy.exe` nested inside an already-sandboxed Antigravity agent terminal on Windows failed with exit code `-1073741502` (`STATUS_DLL_INIT_FAILED`) on consecutive runs (reproduced even in an empty workspace with 0 skills), whereas running the exact same isolated benchmark directly from a local user PowerShell succeeded.
+  - *Hypothesis:* Windows AppContainer / nested sandbox job-object or desktop-heap limits when nesting multiple `agy.exe` sessions inside another agent's sandboxed shell.
+
 ## `0.2.0-alpha` — Batch Routing & Deterministic Disclosure (2026-12-01)
 
 - **Batch Routing in `scripts/build.py` (`transform_router_skill_md`):**

@@ -133,6 +133,21 @@ def transform_router_skill_md(raw_text: str, config: dict) -> str:
         "router heading",
     )
 
+    # 2b. Inject Adaptive Routing & QA tiers right before ## Routing algorithm
+    adaptive_section = (
+        "## Adaptive routing & QA (auto-tiered)\n\n"
+        "Match loaded context and verification depth to real task complexity:\n\n"
+        "- **Direct (0 specialties):** Pure general code/math or trivial 1-step edits needing no engine/discipline pattern — answer or act directly.\n"
+        "- **Lite (1 specialty):** Focused single-engine API or single-concept task — load **1** `SPECIALTY.md`, skip `catalog-index.md` / `routing-table.md`, run targeted syntax/unit check.\n"
+        "- **Standard (2–3 specialties):** Feature work (1 engine skill + 1–2 disciplines) — use `batch_route.py` when loading 3+, run feature-level checks.\n"
+        "- **Production (full composition):** Multi-system, genre + engine + workflow, 3D+animation runtime, CI, or optimization — use `batch_route.py` + full runtime/headless QA gate.\n"
+        "- **Web / Three.js QA gate (mandatory):** Never stop at `node --check` or HTTP `200`. Run Playwright (`npm install --no-save playwright`) or `python -B scripts/verify_web_game.py <dir> --screenshot <out.png>` and inspect the PNG via `read_file`; calibrate IBL/ambient vs directional lights so shadows stay crisp, and include clear action/hit feedback. Cap fix loops at **2** attempts.\n"
+        "- **Automatic fallback:** Never re-read `SPECIALTY.md` files already returned in full by `batch_route.py`. If any helper script (`batch_route.py`, `check_compat.py`, `verify_web_game.py`) fails or times out, fall back immediately to `read_file` on the needed `SPECIALTY.md` or direct `node --check` + `http.server` / Playwright check — never hang or retry a failing helper more than once.\n"
+        "- **Cross-library cooperation:** When paired with `using-blender`, let `using-blender` own 3D asset/rig/animation/GLB QA and `using-gamedev` own engine/web runtime & gameplay QA.\n\n"
+        "## Routing algorithm"
+    )
+    body = replace_exact(body, "## Routing algorithm", adaptive_section, "adaptive routing section")
+
     # 3. Update step 5 summary in Routing algorithm + add Batch Routing path rule
     body = replace_exact(
         body,
@@ -187,7 +202,9 @@ def transform_router_skill_md(raw_text: str, config: dict) -> str:
         "   context. Do **not** bulk-load the catalog.\n"
         "2. **Level 2 (Router instructions):** read this `SKILL.md` **once** — do not re-read it.\n"
         "   Resolve paths directly without directory listings (`ls`, `Get-ChildItem`, `find`):\n"
-        "   `catalog/{godot,unity,unreal,ebitengine,web-engines,other-engines,disciplines,genres,workflows}/<name>/SPECIALTY.md`.\n"
+        "   `catalog/<category>/<name>/SPECIALTY.md` (categories: `godot`, `unity`, `unreal`, `ebitengine`,\n"
+        "   `web-engines`, `other-engines`, `disciplines`, `genres`, `workflows`), or run\n"
+        "   `python -B scripts/batch_route.py <names...>` to resolve, deduplicate, and read in one call.\n"
         "3. **Level 3 (Compact indexes):** read `references/catalog-index.md` (79-specialty summary\n"
         "   and resource map), `references/routing-table.md`, `references/engine-detection.md`,\n"
         "   `references/custom-engines.md`, or `references/version-support.md` only if a trigger or\n"
@@ -237,7 +254,8 @@ def transform_router_skill_md(raw_text: str, config: dict) -> str:
         "- Exhaustive per-skill trigger words, engine bindings, and binding gaps: `references/routing-table.md`.\n"
         "- Custom/proprietary or unsupported engine integration: `references/custom-engines.md`.\n"
         "- Supported engine and tool baselines: `references/version-support.md`.\n"
-        "- Upstream skill authoring template: `templates/SKILL.template.md`."
+        "- Upstream skill authoring template: `templates/SKILL.template.md`.\n"
+        "- Helper scripts: `scripts/batch_route.py` (batch disclosure), `scripts/check_compat.py` (engine/version probe), `scripts/verify_web_game.py` (web/Three.js HTTP+screenshot smoke check), `scripts/telemetry.py` (execution metrics)."
     )
     body = replace_exact(body, old_refs, new_refs, "references footer")
 
@@ -417,6 +435,12 @@ def build_router(upstream_dir: Path, adapter_dir: Path, upstream_meta: dict, out
         skill_root / "templates" / "SKILL.template.md",
     )
 
+    # 4b. scripts/ (adapter helpers: batch_route.py, check_compat.py, telemetry.py)
+    adapter_scripts = adapter_dir / "scripts"
+    if adapter_scripts.is_dir():
+        for py_file in sorted(adapter_scripts.glob("*.py")):
+            copy_file_verbatim(py_file, skill_root / "scripts" / py_file.name)
+
     # 5. catalog/<category>/<name>/ (verbatim preservation; SKILL.md -> SPECIALTY.md)
     catalog_root = skill_root / "catalog"
     skills_src = upstream_dir / "skills"
@@ -426,7 +450,7 @@ def build_router(upstream_dir: Path, adapter_dir: Path, upstream_meta: dict, out
             specialty_count += 1
             dst_spec = catalog_root / cat_dir.name / spec_dir.name
             for item in sorted(spec_dir.rglob("*")):
-                if not item.is_file():
+                if not item.is_file() or "__pycache__" in item.parts or item.suffix == ".pyc":
                     continue
                 rel = item.relative_to(spec_dir)
                 if rel.as_posix() == "SKILL.md":
@@ -464,7 +488,12 @@ def build_full(upstream_dir: Path, upstream_meta: dict, out_full_dir: Path) -> P
     for rel_dir in ("router", "skills", "docs", "templates", ".claude-plugin"):
         src = upstream_dir / rel_dir
         if src.is_dir():
-            shutil.copytree(src, out_full_dir / rel_dir, copy_function=shutil.copy2)
+            shutil.copytree(
+                src,
+                out_full_dir / rel_dir,
+                copy_function=shutil.copy2,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+            )
 
     for rel_file in ("README.md", "CHANGELOG.md"):
         src_f = upstream_dir / rel_file

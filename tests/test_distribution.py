@@ -5,6 +5,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -195,6 +197,73 @@ class DistributionTests(unittest.TestCase):
                 sync_mod.main(["--repo-root", str(root), "apply", "--from-dir", str(cand), "--confirm"]),
                 1,
             )
+
+    def test_11_batch_route_compat_and_telemetry_scripts(self) -> None:
+        router_root = REPO_ROOT / "dist" / "router" / "using-gamedev"
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            tlog = tpath / "telemetry.jsonl"
+
+            # 1. Batch route with deduplication and telemetry
+            proc = subprocess.run(
+                [
+                    sys.executable, "-B", str(router_root / "scripts" / "batch_route.py"),
+                    "--tier", "standard", "--telemetry-out", str(tlog),
+                    "godot-2d-movement", "platformer", "godot-2d-movement",
+                ],
+                capture_output=True, text=True, encoding="utf-8", check=True,
+            )
+            self.assertIn("# Source: catalog/godot/godot-2d-movement/SPECIALTY.md", proc.stdout)
+            self.assertIn("# Source: catalog/genres/platformer/SPECIALTY.md", proc.stdout)
+            self.assertEqual(proc.stdout.count("# Source: catalog/godot/godot-2d-movement/SPECIALTY.md"), 1)
+
+            # 2. Compatibility probe on a synthetic Godot project
+            proj = tpath / "godot_proj"
+            proj.mkdir()
+            (proj / "project.godot").write_text('config/features=PackedStringArray("4.3", "Forward Plus")\n', encoding="utf-8")
+            compat = json.loads(
+                subprocess.check_output(
+                    [sys.executable, "-B", str(router_root / "scripts" / "check_compat.py"), "--project", str(proj)],
+                    text=True, encoding="utf-8",
+                )
+            )
+            self.assertEqual(compat["engine"], "godot")
+            self.assertIn("4.3", compat["pinned_version"])
+
+            # 3. Telemetry summary
+            summary = json.loads(
+                subprocess.check_output(
+                    [sys.executable, "-B", str(router_root / "scripts" / "telemetry.py"), "summary", "--log", str(tlog)],
+                    text=True, encoding="utf-8",
+                )
+            )
+            self.assertEqual(summary["events"], 1)
+            self.assertEqual(summary["specialists"], ["godot-2d-movement", "platformer"])
+
+            # 4. Web game smoke check (positive + negative)
+            gdir = tpath / "webgame"
+            gdir.mkdir()
+            (gdir / "index.html").write_text('<script type="module" src="./main.js"></script>', encoding="utf-8")
+            (gdir / "main.js").write_text("console.log('ok');", encoding="utf-8")
+            ok_web = subprocess.run(
+                [sys.executable, "-B", str(router_root / "scripts" / "verify_web_game.py"), str(gdir)],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(ok_web.returncode, 0, ok_web.stdout)
+
+            (gdir / "main.js").unlink()
+            bad_web = subprocess.run(
+                [sys.executable, "-B", str(router_root / "scripts" / "verify_web_game.py"), str(gdir)],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(bad_web.returncode, 1)
+
+            # 5. Negative batch_route unknown specialty
+            neg_route = subprocess.run(
+                [sys.executable, "-B", str(router_root / "scripts" / "batch_route.py"), "nonexistent-specialty"],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertNotEqual(neg_route.returncode, 0)
 
 
 if __name__ == "__main__":

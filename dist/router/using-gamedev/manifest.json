@@ -2,15 +2,15 @@
   "schema_version": 1,
   "mode": "router",
   "distribution_name": "gamedev-agent-skills",
-  "distribution_version": "0.2.0-alpha",
+  "distribution_version": "0.3.0-alpha",
   "upstream_repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
   "upstream_commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
-  "file_count": 248,
+  "file_count": 252,
   "files": [
     {
       "path": "agents/openai.yaml",
-      "bytes": 226,
-      "sha256": "cec3553ecbc3f2ec71afb3a4b9d31447964d586465359276d6a515689aceafd0"
+      "bytes": 230,
+      "sha256": "f821e72866e7ed5f2cd1774c720796c276b4c4c841992c5fcb52815984bdb7ef"
     },
     {
       "path": "catalog/disciplines/ai-behavior-trees-utility-ai/references/behavior-tree-core.md",
@@ -1204,8 +1204,8 @@
     },
     {
       "path": "NOTICE",
-      "bytes": 1352,
-      "sha256": "b7594f2a0e4e756a648f4ef53d3f65bbbed734a67bdcfc2781e61058414bd01d"
+      "bytes": 1359,
+      "sha256": "7afd1670c238469181b1fe75e615ea23a231ec59ceeee7e14de2ad0100164290"
     },
     {
       "path": "references/catalog-index.md",
@@ -1233,9 +1233,29 @@
       "sha256": "24c24286e547a81b06a8a4092bd7d06f057ec1c73411537210b18dfd8770489b"
     },
     {
+      "path": "scripts/batch_route.py",
+      "bytes": 3905,
+      "sha256": "e832876dae4a084919a4d5f58a9f5be356ece4800b56955bdc0cd6f0905a1d82"
+    },
+    {
+      "path": "scripts/check_compat.py",
+      "bytes": 5294,
+      "sha256": "39aae729befde9bea07fc4a75be6fd63344292122e2e30422090215cbf5540c5"
+    },
+    {
+      "path": "scripts/telemetry.py",
+      "bytes": 4121,
+      "sha256": "411759d76a275ee7c47e5060b2a3b032c8db47258b44f823109769ff18e61828"
+    },
+    {
+      "path": "scripts/verify_web_game.py",
+      "bytes": 6286,
+      "sha256": "94cfa4e37b7f6640f5ae1f0ea9cc60bcff2ebc718ed648fa8450739faee68b6c"
+    },
+    {
       "path": "SKILL.md",
-      "bytes": 27886,
-      "sha256": "7e2fc694460eb0b375f42ac451a8c22d1e72a7cfdba9dcee4cd4889972a900b8"
+      "bytes": 29995,
+      "sha256": "5f5b85a37f46ef85fda5c6bd1f02cfde2c9fb2fb7c7fd50babad73d444bc8c61"
     },
     {
       "path": "templates/SKILL.template.md",
@@ -1244,8 +1264,8 @@
     },
     {
       "path": "UPSTREAM.json",
-      "bytes": 572,
-      "sha256": "abb3f3d42fb19ed307e045e901cbf89ba5e823cda65daea82539921939d1ed89"
+      "bytes": 588,
+      "sha256": "b3a6f9e900aba11561a9d31c9ebabc2c05f67e246359f3934053db985b90e9d8"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 **[Português (PT-BR)](README.pt-BR.md)** · **[Quick Start](docs/QUICKSTART.md)** · **[Distribution & Adaptations](docs/DISTRIBUTION.md)** · **[Catalog (79 Specialties)](docs/CATALOG.md)** · **[Compatibility](docs/COMPATIBILITY.md)** · **[Upstream Sync](docs/UPSTREAM-SYNC.md)** · **[Changelog](CHANGELOG.md)**
 
-> **Alternative distribution notice:** `gamedev-agent-skills` (`0.1.0-alpha`) is an alternative **Progressive Disclosure** packaging and distribution of [**Awesome GameDev Agent Skills**](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (pinned upstream commit [`93d39af1870675611f2542b4aa417cd42b2314a0`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/commit/93d39af1870675611f2542b4aa417cd42b2314a0)). It is **not** a rewrite or a technically superior replacement of upstream; all 79 specialties, routing logic, engine baselines, references, scripts, and assets are preserved verbatim.
+> **Alternative distribution notice:** `gamedev-agent-skills` (`0.3.0-alpha`) is an alternative **Progressive Disclosure** packaging and distribution of [**Awesome GameDev Agent Skills**](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (pinned upstream commit [`93d39af1870675611f2542b4aa417cd42b2314a0`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/commit/93d39af1870675611f2542b4aa417cd42b2314a0)). It is **not** a rewrite or a technically superior replacement of upstream; all 79 specialties, routing logic, engine baselines, references, scripts, and assets are preserved verbatim.
 
 ## What this distribution solves
 

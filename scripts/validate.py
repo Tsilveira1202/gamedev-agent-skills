@@ -175,7 +175,9 @@ def verify_manifest(root: Path) -> list[str]:
     data = json.loads(mpath.read_text(encoding="utf-8"))
     recorded = {entry["path"]: entry for entry in data.get("files", [])}
     actual_files = sorted(
-        p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.name != "manifest.json"
+        p.relative_to(root).as_posix()
+        for p in root.rglob("*")
+        if p.is_file() and p.name != "manifest.json" and "__pycache__" not in p.parts and p.suffix != ".pyc"
     )
     if set(recorded) != set(actual_files):
         missing = sorted(set(recorded) - set(actual_files))
@@ -203,7 +205,7 @@ def verify_preservation(repo_root: Path) -> list[str]:
         spec_dir = spec_skill.parent
         rel_spec = spec_dir.relative_to(up_skills)
         for item in sorted(spec_dir.rglob("*")):
-            if not item.is_file():
+            if not item.is_file() or "__pycache__" in item.parts or item.suffix == ".pyc":
                 continue
             rel_item = item.relative_to(spec_dir)
             src_hash = sha256_file(item)
@@ -266,6 +268,10 @@ def verify_router_invariants(repo_root: Path) -> list[str]:
         "references/engine-detection.md",
         "references/custom-engines.md",
         "references/version-support.md",
+        "scripts/batch_route.py",
+        "scripts/check_compat.py",
+        "scripts/telemetry.py",
+        "scripts/verify_web_game.py",
     ):
         if not (router_skill / req).is_file():
             errors.append(f"using-gamedev missing required bundled file: {req}")
@@ -355,6 +361,8 @@ def measure_metrics(repo_root: Path) -> dict:
         "router_body_bytes": len(r_body.encode("utf-8")),
         "level3_references_bytes": refs_sizes,
         "level3_references_total_bytes": sum(refs_sizes.values()),
+        "full_mode_approx_discovery_tokens": round(full_name_desc_bytes / 4),
+        "router_mode_approx_discovery_tokens": round(router_name_desc_bytes / 4),
     }
 
 
